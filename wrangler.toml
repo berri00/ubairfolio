@@ -1,8 +1,0 @@
-name = "ubairfolio"
-main = "worker.js"
-compatibility_date = "2024-09-01"
-pages_build_output_dir = "."
-
-[[kv_namespaces]]
-binding = "MY_KV"
-id = "3b2129465057408ab1ca4b6ed31a09a9"
