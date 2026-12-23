@@ -1,0 +1,5 @@
+{
+  "rewrites": [
+    { "source": "/telemetry/perf", "destination": "/api/perf" }
+  ]
+}
