@@ -1,9 +1,0 @@
-{
-  "name": "ubairfolio",
-  "pages": true,
-  "compatibility_date": "2024-09-01",
-  "build": {
-    "command": "",
-    "output_dir": "."
-  }
-}
